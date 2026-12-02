@@ -51,7 +51,7 @@ jobs:
 
 
   debian_back_end_images:
-    runs-on: [self-hosted, kraken, sandbox]
+    runs-on: [self-hosted, linux, shared-services]
     name: Build backend images
     needs: common_variables
     env:
@@ -186,9 +186,8 @@ jobs:
           rm -rf ./*
           rm -rf ./.??*
 
-  # "front" images need to be created on a "corefront" runner to be able to push on the sbx corefront registry
   debian_front_end_images:
-    runs-on: [self-hosted, corefront, sandbox]
+    runs-on: [self-hosted, linux, shared-services]
     name: Build frontend images
     needs: common_variables
     steps:
