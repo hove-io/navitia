@@ -401,6 +401,8 @@ class Instance(transient_socket.TransientSocket):
 
     def get_models(self):
         if has_request_context():
+            if not isinstance(getattr(g, 'instances_model', None), dict):
+                g.instances_model = {}
             if self.name not in g.instances_model:
                 g.instances_model[self.name] = self._get_models()
             return g.instances_model[self.name]
